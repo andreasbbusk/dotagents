@@ -14,7 +14,8 @@ git pull --ff-only -q || exit 0
 [ "$before" != "$(git rev-parse HEAD)" ] && ./install.sh
 
 # Upstream skills change without a push here, so refresh them once a day.
+# No --discover: it installs every skill in each source repo, not just the listed ones.
 stamp="$KIT/.git/dotagents-skills-updated"
 [ -n "$(find "$stamp" -mtime -1 2>/dev/null)" ] && exit 0
 touch "$stamp"
-npx -y skills update -g -y --discover </dev/null
+npx -y skills update -g -y </dev/null
