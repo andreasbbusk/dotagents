@@ -1,0 +1,13 @@
+# Skills installed with `npx skills`, one source per line: <owner/repo> <skill>...
+# This repo's own skills/ come first; the rest are other people's, pulled from upstream.
+andreasbbusk/dotagents *
+anthropics/skills canvas-design frontend-design
+cursor/plugins deslop
+elayadesign/ai-design-skills landing-page-design
+emilkowalski/skills animate animate-expo animation-performance animation-vocabulary apple-design ask-sonner break-ui choreograph emil-design-eng find-animation-opportunities improve-animations mobile-native pick-ui-library prototype review-animations write-swift
+jakubkrehel/make-interfaces-feel-better make-interfaces-feel-better
+Leonxlnx/imagegen-skills imagegen-frontend-web
+leonxlnx/taste-skill design-taste-frontend
+mattpocock/skills diagnosing-bugs grill-me grilling handoff retro to-questionnaire wizard writing-for-agents
+pbakaus/impeccable impeccable
+wondelai/skills ux-heuristics

@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$HOME/.dotagents/hooks/update.sh\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
