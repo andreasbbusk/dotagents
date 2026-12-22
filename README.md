@@ -14,15 +14,14 @@ Needs `git`, `jq` and `npx`. The script only touches agents that are installed (
 ## What it does
 
 - **Instructions.** `AGENTS.md` is linked as `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` and `~/.config/opencode/AGENTS.md`. Any file already there is kept as `<name>.before-dotagents`.
-- **Skills.** Every line in `skills.txt` is installed globally with [`npx skills`](https://github.com/vercel-labs/skills), which links each skill into every agent's skills folder. My own skills live in `skills/`. Other people's skills are listed by their source repo, never copied, so they stay current.
+- **Skills.** Every line in `skills.txt` is installed globally with [`npx skills`](https://github.com/vercel-labs/skills), which links each skill into every agent's skills folder. My own skills live in `skills/`. Other people's skills are listed by their source repo, never copied.
 - **Hooks.** `hooks/hooks.json` (Claude Code and Codex, which share one format) and `hooks/cursor.json` are merged into each agent's settings. Hooks from other tools are left alone, and the previous file is kept as `<name>.bak-dotagents`.
 
 ## Updating
 
-`hooks/update.sh` runs detached at the start of every session:
+`hooks/update.sh` runs detached at the start of every session. It runs `git pull` on `~/.dotagents`. If anything changed, it re-runs `install.sh`.
 
-1. `git pull` on `~/.dotagents`. If anything changed, it re-runs `install.sh`.
-2. Once a day, `npx skills update` to pick up upstream skill changes.
+Skills are not updated on a schedule. Run `npx skills update -g` by hand and review what changed.
 
 Instructions and hooks are symlinked or point into this repo, so they apply as soon as the pull lands. The log is in `~/.dotagents/.git/dotagents-update.log`.
 
